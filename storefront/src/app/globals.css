@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Colors */
+  --color-elixir-cream: #F3E8D8;
+  --color-elixir-cream-light: #FFF7ED;
+  --color-elixir-leather: #EADCC8;
+  --color-elixir-beige: #DCC9B0;
+  
+  --color-elixir-black: #0A0A0A;
+  --color-elixir-dark-brown: #171311;
+  --color-elixir-card-dark: #1E1815;
+  --color-elixir-shadow-tone: #2A211B;
+  
+  --color-elixir-gold: #C89B5C;
+  --color-elixir-gold-hover: #D6A96A;
+  --color-elixir-gold-text: #A67C45;
+  --color-elixir-gold-muted: #8B6A3E;
+
+  --color-elixir-text-heading: #111111;
+  --color-elixir-text-body: #5F5A54;
+  --color-elixir-text-footer: #CFC6BA;
+
+  /* Typography */
+  --font-cormorant: var(--font-cormorant), "Cormorant Garamond", serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-cinzel: var(--font-cinzel), "Cinzel", serif;
+
+  /* Radii */
+  --radius-btn: 12px;
+  --radius-card: 24px;
+  --radius-banner: 28px;
+  --radius-input: 10px;
+
+  /* Spacing overrides for standard sections */
+  --spacing-section: 120px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-elixir-cream);
+  background-image: url("/leather_bg.webp");
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  color: var(--color-elixir-text-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant);
+  color: var(--color-elixir-text-heading);
+}
+
+.luxury-shadow {
+  box-shadow: 0px 20px 60px rgba(0,0,0,0.15);
+}
+
+.soft-shadow {
+  box-shadow: 0px 10px 30px rgba(0,0,0,0.08);
+}

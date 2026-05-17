@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("PRISMA_DATABASE_URL")
+  directUrl = env("PRISMA_DIRECT_URL")
+}
+
+model ProductReview {
+  id              String       @id @default(uuid())
+  productId       String       // References Medusa's Product ID
+  customerId      String?      // References Medusa's Customer ID (optional for guests)
+  rating          Int          @default(5) // 1-5 rating scale
+  title           String
+  body            String       @db.Text
+  approvedStatus  ReviewStatus @default(PENDING)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([productId])
+  @@index([approvedStatus])
+}
+
+model ContactQuery {
+  id              String       @id @default(uuid())
+  name            String
+  email           String
+  subject         String
+  message         String       @db.Text
+  status          QueryStatus  @default(UNREAD)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum QueryStatus {
+  UNREAD
+  READ
+  RESOLVED
+}
